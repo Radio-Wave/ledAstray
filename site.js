@@ -88,10 +88,13 @@ function layout() {
   W = stage.clientWidth; H = stage.clientHeight; D = Math.min(devicePixelRatio || 1, 2);
   if (piece) { const { k, ox, oy } = planBox(); shapes = placed(piece, k, ox, oy); if (!touched) PIECES[piece].cue.forEach(([x, y], n) => { lamps[n].tx = (ox + x * k) / W; lamps[n].ty = (oy + y * k) / H }) }
   else { shapes = word(); if (!touched) HOME.forEach(([x, y], n) => { lamps[n].tx = x; lamps[n].ty = y }) }
+  if (touched) lamps.forEach(l => { l.tx = limX(l.tx); l.ty = limY(l.ty) }); // keep moved lamps clear of the photograph after a resize
   dirty = true;
 }
+const WORDMARK = cv.getAttribute('aria-label');
 function choose(id) {
   piece = id; touched = false; info.hidden = cap.hidden = !id; info.replaceChildren();
+  cv.setAttribute('aria-label', id ? $(`#${id} .plan`).getAttribute('aria-label') : WORDMARK);
   if (id) {
     info.href = '#' + id; info.setAttribute('aria-label', 'Go to ' + $(`#${id} h2`).textContent);
     const m = $(`#${id} .main`).cloneNode(); m.removeAttribute('class'); m.loading = 'eager'; if (id === 'rc') m.style.objectPosition = '78% 50%'; info.append(m);
@@ -101,10 +104,12 @@ function choose(id) {
 }
 $('#list').onclick = e => { const t = e.target.closest('button'); if (t) choose(t.dataset.i) };
 
+let driftT = 0, driftWas = 0; // a clock that stops on Pause, so the lamps hold where they are
 function lampFrame(t) {
-  const drift = !touched && !still && !piece;
+  if (!still) driftT += Math.min(t - driftWas, 100); driftWas = t;
+  const drift = !touched && !piece;
   lamps.forEach((l, n) => {
-    const gx = l.tx + (drift ? Math.sin(t / 3100 + n * 2.1) * .07 : 0), gy = l.ty + (drift ? Math.cos(t / 2700 + n * 1.7) * .12 : 0);
+    const gx = l.tx + (drift ? Math.sin(driftT / 3100 + n * 2.1) * .07 : 0), gy = l.ty + (drift ? Math.cos(driftT / 2700 + n * 1.7) * .12 : 0);
     const k = drag === n || CALM ? 1 : .08, dx = (gx - l.x) * k, dy = (gy - l.y) * k;
     if (Math.abs(dx) + Math.abs(dy) > 1e-5) { l.x += dx; l.y += dy; dirty = true }
   });

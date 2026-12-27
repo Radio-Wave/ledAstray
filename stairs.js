@@ -29,7 +29,7 @@ const solid = [], rails = [];
 // Fabric: a gathered column down the middle, and swags pulled out to the banister
 const COLS = 48, ROWS = 24;
 function cloth(t) {
-  const out = [], sway = still ? 0 : t;
+  const out = [], sway = t;
   const col = (i, j) => { const a = i / COLS * TAU, f = j / ROWS, y = TOP - f * 5.7, r = .1 + .24 * Math.sin(f * 2.2) + .2 * f * f + (.03 + .07 * f) * Math.sin(a * 7 + f * 2.4) + .03 * Math.sin(a * 13 - f * 5);
     return [Math.cos(a) * r + Math.sin(y + sway * .7) * .05, y + Math.sin(a * 3 + 1) * .3 * f * f, Math.sin(a) * r + Math.cos(y * 1.3 + sway * .6) * .05] };
   for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++) out.push([col(i, j), col(i + 1, j), col(i + 1, j + 1), col(i, j + 1)]);
@@ -64,7 +64,7 @@ function storm(now, dt) {
   });
 }
 
-let W = 0, H = 0, D = 1, S = 100, turn = .5, aim = .5, touched = false, seen = false, dirty = true, was = 0;
+let W = 0, H = 0, D = 1, S = 100, turn = .5, aim = .5, touched = false, seen = false, dirty = true, was = 0, clock = 0; // clock stops on Pause, so the cloth holds its shape
 const TILT = .42, ct = Math.cos(TILT), st = Math.sin(TILT);
 let cr = 1, sr = 0;
 function view(p) { // world to screen, z is distance from the eye
@@ -137,12 +137,13 @@ $('#climb').onclick = () => { const now = performance.now(); if (burst(now, true
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = now - was; if (!seen || dt < 30) return; was = now;
-  if (!touched && !still) aim = .5 + Math.sin(now / 7000) * .3;
+  if (!still) clock += Math.min(dt, 100);
+  if (!touched && !still) aim = .5 + Math.sin(clock / 7000) * .3;
   const gap = aim - turn; turn = CALM || Math.abs(gap) < .001 ? aim : turn + gap * .16;
   const busy = lights.some((l, i) => l.q.length || Math.abs(l.v - REST[i]) > .01);
   storm(now, Math.min(dt, 100));
   if (still && !dirty && !busy && gap === 0) return; // paused: only redraw when someone does something
-  dirty = false; draw(now / 1000);
+  dirty = false; draw(clock / 1000);
 }
 new IntersectionObserver(e => { seen = e[0].isIntersecting; dirty = true }).observe(cv);
 new ResizeObserver(size).observe(cv); size(); requestAnimationFrame(frame);
