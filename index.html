@@ -1,1 +1,151 @@
-<p>Welcome to the site</p>
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LED Astray, lighting design studio, London</title>
+<meta name="description" content="LED Astray is a London lighting design studio led by artist Xach Hill. Lighting design, lighting programming and custom LED walls for venues, events and public space.">
+<link rel="canonical" href="https://ledastray.co.uk/">
+<meta property="og:title" content="LED Astray">
+<meta property="og:description" content="Lighting design studio, London. Led by Xach Hill.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ledastray.co.uk/">
+<meta property="og:image" content="https://ledastray.co.uk/media/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="hero">
+  <header>
+    <h1>LED Astray<span>Lighting design studio, London</span></h1>
+    <nav><a href="#work">Work</a><a href="#studio">Studio</a><a href="#contact">Contact</a></nav>
+  </header>
+  <div id="stage">
+    <canvas id="c" role="img" aria-label="The words LED Astray, drawn only by the coloured shadows of three lamps"></canvas>
+    <button class="lamp" style="--c:#ff3c00" aria-label="Red lamp. Drag, or use the arrow keys"></button>
+    <button class="lamp" style="--c:#00be3c" aria-label="Green lamp. Drag, or use the arrow keys"></button>
+    <button class="lamp" style="--c:#001eff" aria-label="Blue lamp. Drag, or use the arrow keys"></button>
+    <a id="info" hidden></a>
+    <button class="pause">Pause motion</button>
+    <p id="cap" hidden>Sketch plan. Drag the lamps.</p>
+  </div>
+  <div id="list">
+    <button data-i="" aria-pressed="true">LED Astray</button>
+    <button data-i="peckham" aria-pressed="false">Peckham Illuminated</button>
+    <button data-i="stairs" aria-pressed="false">Stairs</button>
+    <button data-i="rc" aria-pressed="false">75-RC</button>
+  </div>
+</section>
+
+<main id="work">
+  <article id="peckham">
+    <img class="main" src="media/peckham-1.jpg" alt="A painted passageway lit by red, green and blue floodlights, with people walking through">
+    <div class="side">
+      <div>
+        <h2>Peckham Illuminated</h2>
+        <p>A dark passageway off Rye Lane, lit by red, green and blue floodlights. Together they add up towards white. Walk through and your shadow splits into colour across the murals.</p>
+        <dl>
+          <dt>Our part</dt><dd>Lighting design</dd>
+          <dt>Where</dt><dd>Bussey Passageway, Copeland Park, 2026</dd>
+          <dt>With</dt><dd>Murals by Valeria Salinas Toro and volunteers. Charity posters by Kandre Hassan. Installed by Raygun Creative. Co-curated by Copeland Park, @ThePalaceOfTheDogs and AMASSE.</dd>
+          <dt>Funded by</dt><dd>Southwark Council’s Thriving High Streets Fund and Copeland Park</dd>
+        </dl>
+      </div>
+      <canvas class="plan" data-i="peckham" role="img" aria-label="Sketch plan of the passageway with people casting coloured shadows"></canvas>
+    </div>
+    <div class="row">
+      <img loading="lazy" src="media/peckham-2.jpg" alt="The entrance to the passageway at night, floor lit magenta">
+      <img loading="lazy" src="media/peckham-4.jpg" alt="Murals under blue light, floodlights running along the ceiling">
+      <img loading="lazy" src="media/peckham-3.jpg" alt="The passageway during installation, green and red floodlights above the murals">
+    </div>
+  </article>
+
+  <article id="stairs">
+    <img class="main" loading="lazy" src="media/stairs-1.jpg" alt="A laser beam zigzags between mirrors above fabric draped down a dark stairwell">
+    <div class="side">
+      <div>
+        <h2>Stairs</h2>
+        <p>Layers of fabric hang down the middle of a staircase. Laser beams bounce from mirror to mirror around it, so the light travels the stairs with you.</p>
+        <dl>
+          <dt>Our part</dt><dd>Lighting programming</dd>
+          <dt>Where</dt><dd>London, Halloween 2026</dd>
+          <dt>With</dt><dd>Set design by <a href="https://off-studio-os.lovable.app/">Off Studio</a>. Build by Santiago Ibarrola, Antonia Fischer, Adelie Vasseur, Ali McGowan and Studio Seres.</dd>
+          <dt>For</dt><dd><a href="https://www.instagram.com/43degreesc/">43degreesc</a>, <a href="https://www.instagram.com/alfaialondon/">Alfaia London</a> and <a href="https://www.instagram.com/panther.ldn/">Panther</a></dd>
+          <dt>Photography</dt><dd><a href="https://www.instagram.com/marr.fzb/">@marr.fzb</a></dd>
+        </dl>
+      </div>
+      <canvas class="plan" data-i="stairs" role="img" aria-label="Sketch plan of the staircase, fabric and mirrors"></canvas>
+    </div>
+    <div class="row">
+      <img loading="lazy" src="media/stairs-2.jpg" alt="Fabric glowing over the banister, with a violet beam meeting a mirror above it">
+      <img loading="lazy" src="media/stairs-3.jpg" alt="A chandelier in front of lit fabric, with a single beam passing behind">
+      <img loading="lazy" src="media/stairs-4.jpg" alt="Beams crossing between mirrors, seen from below">
+    </div>
+    <div class="row two">
+      <video muted loop playsinline preload="none" poster="media/stairs-film.jpg" src="media/stairs.mp4" aria-label="Film of laser beams crossing the stairwell above the fabric"></video>
+      <img loading="lazy" src="media/stairs-mirror.jpg" alt="A broken mirror on a wall bracket turning a laser beam back across the room">
+    </div>
+  </article>
+
+  <article id="rc">
+    <img class="main" loading="lazy" src="media/rc-1.jpg" alt="A DJ plays in a brick alcove, with LED panels glowing red on the wall behind">
+    <div class="side">
+      <div>
+        <h2>75-RC</h2>
+        <p>Sixteen LED panels bolted to the brick behind the DJ in a Shoreditch basement, each under a ribbed clear cover. We built the control page too, so the textures, scenes and tempo can be changed from a phone. There’s a browser version of the wall below. Have a go.</p>
+        <dl>
+          <dt>Our part</dt><dd>Lighting display and control software</dd>
+          <dt>Where</dt><dd>75 Redchurch Street, London, 2026</dd>
+          <dt>With</dt><dd>Interior and booth by <a href="https://off-studio-os.lovable.app/">Off Studio</a></dd>
+          <dt>For</dt><dd><a href="https://www.instagram.com/75rc.uk/">75-RC</a></dd>
+          <dt>Photography</dt><dd>Installation by Alex D</dd>
+        </dl>
+      </div>
+      <canvas class="plan" data-i="rc" role="img" aria-label="Sketch plan of the DJ booth, wall and dance floor"></canvas>
+    </div>
+    <div class="wallbox">
+      <canvas id="wall" role="img" aria-label="A playable browser version of the 75-RC LED wall"></canvas>
+      <div id="desk">
+        <div id="fx" role="group" aria-label="Effect"></div>
+        <div id="bpm"><button id="tap">Tap the beat</button><output id="rate">120 BPM</output><button class="pause">Pause motion</button></div>
+      </div>
+    </div>
+    <div class="stack">
+      <img loading="lazy" src="media/rc-3.jpg" alt="Xach wiring the LED panels in the studio, loose panels across the table">
+      <img loading="lazy" src="media/rc-4.jpg" alt="Close view of single red LEDs sparkling across a panel">
+    </div>
+  </article>
+</main>
+
+<section id="studio">
+  <p class="big">LED Astray is led by Xach Hill, an artist who builds with light, steel and code. The studio takes that into rooms people use.</p>
+  <ul>
+    <li><b>Lighting design</b>From the first sketch and costing to the fittings on the wall.</li>
+    <li><b>Programming</b>Lasers, floods and LED, timed to a room, a set or a night.</li>
+    <li><b>LED walls and software</b>Panels in any arrangement, with controls your staff can use.</li>
+  </ul>
+</section>
+
+<section id="art">
+  <h2>Xach’s own work</h2>
+  <div class="grid">
+    <a href="https://xachhill.com/iLiveThereWithYou.html"><img loading="lazy" src="media/art-city.jpg" alt=""><b>I Live There With You</b>Koppel Annex, 2026</a>
+    <a href="https://xachhill.com/ThePlaceWhereItIsBuried.html"><img loading="lazy" src="media/art-buried.jpg" alt=""><b>The Place Where It’s Buried</b>Copeland Gallery, 2025</a>
+    <a href="https://xachhill.com/020524.html"><img loading="lazy" src="media/art-storm.jpg" alt=""><b>020524</b>Millbank Tower, 2025</a>
+    <a href="https://xachhill.com/m6wlb.html"><img loading="lazy" src="media/art-memory.jpg" alt=""><b>memory 6.jpg What Lies Beneath</b>With the Flickr Foundation, 2025</a>
+  </div>
+  <p>Xach has also shown at the V&amp;A, The Photographers’ Gallery and Das Lot in Vienna. More at <a href="https://xachhill.com">xachhill.com</a>.</p>
+</section>
+
+<section id="contact">
+  <p class="big">Show us the room.</p>
+  <a class="mail" href="mailto:hello@ledastray.co.uk">hello@ledastray.co.uk</a>
+  <div><a href="https://www.instagram.com/xach_hill">Instagram</a><a href="https://xachhill.com">xachhill.com</a><span>London</span></div>
+</section>
+<script src="site.js"></script>
+</body>
+</html>
