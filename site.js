@@ -43,14 +43,16 @@ const trace = (c, p) => { p.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveT
 
 // A lamp at height L throws the top of a block of height h outwards by h / (L - h), here "reach".
 // The shadow is the area swept between the block's base and that thrown outline.
+// Lights off, the blocks become holes in a stencil instead: black everywhere, with each lamp's colour thrown through them.
+const dark = () => document.documentElement.dataset.theme === 'dark';
 function cast(cv, shapes, lamps, W, H, D, reach) {
   const g = cv.getContext('2d'), w = Math.round(W * D), h = Math.round(H * D);
   if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h }
   if (layer.width !== w || layer.height !== h) { layer.width = w; layer.height = h }
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
   lamps.forEach((l, n) => {
-    lc.setTransform(D, 0, 0, D, 0, 0); lc.fillStyle = LAMPS[n]; lc.fillRect(0, 0, W + 1, H + 1);
-    lc.fillStyle = '#000'; lc.beginPath();
+    lc.setTransform(D, 0, 0, D, 0, 0); lc.fillStyle = dark() ? '#000' : LAMPS[n]; lc.fillRect(0, 0, W + 1, H + 1);
+    lc.fillStyle = dark() ? LAMPS[n] : '#000'; lc.beginPath();
     for (const p of shapes) {
       const f = p.map(([x, y]) => [x + (x - l.x) * reach, y + (y - l.y) * reach]);
       trace(lc, wind(f));
@@ -58,9 +60,9 @@ function cast(cv, shapes, lamps, W, H, D, reach) {
     }
     lc.fill(); g.globalCompositeOperation = 'lighter'; g.drawImage(layer, 0, 0);
   });
-  // The tops of the blocks face every lamp, so they are white. Only shadow draws them.
+  // The tops of the blocks face every lamp, so they match the page. Only shadow, or light, draws them.
   g.globalCompositeOperation = 'source-over'; g.setTransform(D, 0, 0, D, 0, 0);
-  g.fillStyle = g.strokeStyle = '#fff'; g.lineWidth = 1; g.beginPath(); shapes.forEach(p => trace(g, wind(p))); g.fill(); g.stroke();
+  g.fillStyle = g.strokeStyle = dark() ? '#000' : '#fff'; g.lineWidth = 1; g.beginPath(); shapes.forEach(p => trace(g, wind(p))); g.fill(); g.stroke();
 }
 const placed = (id, k, ox, oy) => PIECES[id].plan.map(([x, y, w, h, a]) => {
   const c = Math.cos(a * Math.PI / 180), q = Math.sin(a * Math.PI / 180);
@@ -126,6 +128,19 @@ function plans() {
     cast(c, placed(id, k, (w - 100 * k) / 2, (h - 60 * k) / 2), PIECES[id].cue.map(([x, y]) => ({ x: x * k, y: y * k })), w, h, 2, .28) });
   dirty = true;
 }
+
+const lights = $('#lights'), themeTag = $('meta[name=theme-color]');
+function showLights() {
+  lights.textContent = dark() ? 'Lights on' : 'Lights off';
+  lights.setAttribute('aria-label', dark() ? 'Lights on, switch to light mode' : 'Lights off, switch to dark mode');
+  themeTag.content = dark() ? '#000000' : '#ffffff';
+}
+lights.onclick = () => {
+  if (dark()) delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = 'dark';
+  try { localStorage.setItem('lights', dark() ? 'off' : 'on') } catch {}
+  showLights(); plans();
+};
+showLights();
 
 /* ---------- 75-RC wall ----------
    The real wall is 256 x 256 LEDs on sixteen panels. Each effect returns a brightness from 0 to 1 for one LED. */

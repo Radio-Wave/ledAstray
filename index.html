@@ -17,12 +17,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>try { if (localStorage.getItem('lights') === 'off') document.documentElement.dataset.theme = 'dark' } catch {}</script>
 </head>
 <body>
 <section id="hero">
   <header>
     <h1>LED Astray<span>Lighting design studio, London</span></h1>
-    <nav><a href="#work">Work</a><a href="#studio">Studio</a><a href="#contact">Contact</a></nav>
+    <nav><a href="#work">Work</a><a href="#studio">Studio</a><a href="#contact">Contact</a><button id="lights">Lights off</button></nav>
   </header>
   <div id="stage">
     <canvas id="c" role="img" aria-label="The words LED Astray, drawn only by the coloured shadows of three lamps"></canvas>
@@ -66,6 +67,7 @@
 
   <article id="stairs">
     <img class="main" loading="lazy" src="media/stairs-1.jpg" alt="A laser beam zigzags between mirrors above fabric draped down a dark stairwell">
+    <p class="credit">Photo: <a href="https://marlonfzb.com/">Marlon Fernandez-Brandwood</a></p>
     <div class="side">
       <div>
         <h2>Stairs</h2>
@@ -75,7 +77,7 @@
           <dt>Where</dt><dd>London, Halloween 2026</dd>
           <dt>With</dt><dd>Set design by <a href="https://off-studio-os.lovable.app/">Off Studio</a>. Build by Santiago Ibarrola, Antonia Fischer, Adelie Vasseur, Ali McGowan and Studio Seres.</dd>
           <dt>For</dt><dd><a href="https://www.instagram.com/43degreesc/">43degreesc</a>, <a href="https://www.instagram.com/alfaialondon/">Alfaia London</a> and <a href="https://www.instagram.com/panther.ldn/">Panther</a></dd>
-          <dt>Photography</dt><dd><a href="https://www.instagram.com/marr.fzb/">@marr.fzb</a></dd>
+          <dt>Photography</dt><dd><a href="https://marlonfzb.com/">Marlon Fernandez-Brandwood</a>. Film and mirror detail by LED Astray.</dd>
         </dl>
       </div>
       <canvas class="plan" data-i="stairs" role="img" aria-label="Sketch plan of the staircase, fabric and mirrors"></canvas>
@@ -93,6 +95,7 @@
 
   <article id="rc">
     <img class="main" loading="lazy" src="media/rc-1.jpg" alt="A DJ plays in a brick alcove, with LED panels glowing red on the wall behind">
+    <p class="credit">Photo: Alex D</p>
     <div class="side">
       <div>
         <h2>75-RC</h2>
@@ -102,7 +105,7 @@
           <dt>Where</dt><dd>75 Redchurch Street, London, 2026</dd>
           <dt>With</dt><dd>Interior and booth by <a href="https://off-studio-os.lovable.app/">Off Studio</a></dd>
           <dt>For</dt><dd><a href="https://www.instagram.com/75rc.uk/">75-RC</a></dd>
-          <dt>Photography</dt><dd>Installation by Alex D</dd>
+          <dt>Photography</dt><dd>DJ booth by Alex D</dd>
         </dl>
       </div>
       <canvas class="plan" data-i="rc" role="img" aria-label="Sketch plan of the DJ booth, wall and dance floor"></canvas>
