@@ -71,7 +71,7 @@
     <div class="side">
       <div>
         <h2>Stairs</h2>
-        <p>Layers of fabric hang down the middle of a staircase. Laser beams bounce from mirror to mirror around it, so the light travels the stairs with you.</p>
+        <p>Layers of fabric hang down the middle of a staircase. Laser beams bounce from mirror to mirror around it, while warm light breaks through the cloth like a storm. Below is a model of it. Turn it round, or move a mirror and the beam follows.</p>
         <dl>
           <dt>Our part</dt><dd>Lighting programming</dd>
           <dt>Where</dt><dd>London, Halloween 2026</dd>
@@ -87,7 +87,14 @@
       <img loading="lazy" src="media/stairs-3.jpg" alt="A chandelier in front of lit fabric, with a single beam passing behind">
       <img loading="lazy" src="media/stairs-4.jpg" alt="Beams crossing between mirrors, seen from below">
     </div>
-    <div class="row two">
+    <div class="wallbox">
+      <div id="wellbox"><canvas id="well" role="img" aria-label="A 3D model of the staircase, with laser beams bouncing between mirrors and warm light bursting through hanging fabric"></canvas></div>
+      <div id="walk">
+        <button data-turn="-0.6" aria-label="Turn left">←</button><button data-turn="0.6" aria-label="Turn right">→</button>
+        <button id="climb">Send light up the stairs</button><button class="pause">Pause motion</button>
+      </div>
+    </div>
+    <div class="stack">
       <video muted loop playsinline preload="none" poster="media/stairs-film.jpg" src="media/stairs.mp4" aria-label="Film of laser beams crossing the stairwell above the fabric"></video>
       <img loading="lazy" src="media/stairs-mirror.jpg" alt="A broken mirror on a wall bracket turning a laser beam back across the room">
     </div>
@@ -150,5 +157,6 @@
   <div><a href="https://www.instagram.com/xach_hill">Instagram</a><a href="https://xachhill.com">xachhill.com</a><span>London</span></div>
 </section>
 <script src="site.js"></script>
+<script src="stairs.js"></script>
 </body>
 </html>
